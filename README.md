@@ -10,16 +10,49 @@ Jamia Millia Islamia (Central University), New Delhi, India
 
 - **Student Name:** Mohd Anas  
 - **Department:** Computer Science  
-- **Program:** M.Sc. AI & Machine Learning  
+- **Program:** M.Sc. Artificial Intelligence & Machine Learning  
 - **Supervisor:** Prof. Jahiruddin  
-- **University:** Jamia Millia Islamia (Central University), New Delhi  
+- **University:** Jamia Millia Islamia, New Delhi  
 
 ---
 
 ## 🧾 Abstract
 
-This project implements a deep learning–based facial emotion recognition system using Convolutional Neural Networks (CNN) and EfficientNet (transfer learning).  
-The model identifies **seven human emotions**:
+This project implements a deep learning–based facial emotion recognition system using Convolutional Neural Networks (CNN) and EfficientNet transfer learning.  
+The model classifies seven primary human emotions: **Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral**.
+
+A Streamlit web application enables real-time emotion detection on images, uploaded videos, and webcam input.  
+The project includes **data preprocessing, model training, evaluation, and deployment**.
+
+---
+
+## 🎯 Objectives
+
+1. Study facial emotion recognition and its applications.  
+2. Preprocess facial images using Haar Cascade detection.  
+3. Develop CNN and EfficientNet models for classification.  
+4. Evaluate accuracy and confusion matrices.  
+5. Deploy a real-time Streamlit web application.  
+
+---
+
+## 🏗️ System Overview
+
+The system consists of:
+
+- Data preprocessing  
+- CNN + EfficientNet model development  
+- Model evaluation  
+- Streamlit application deployment  
+
+**Workflow:**  
+`Raw Images → Preprocessing → Model Training → Evaluation → Streamlit Deployment`
+
+---
+
+## 📂 Dataset Description
+
+The dataset contains seven emotion classes:
 
 - Angry  
 - Disgust  
@@ -29,46 +62,11 @@ The model identifies **seven human emotions**:
 - Surprise  
 - Neutral  
 
-A **Streamlit Web Application** is developed to perform real-time emotion recognition from:
+Folders used:
 
-- Uploaded Images  
-- Uploaded Videos  
-- Live Webcam Stream  
-
----
-
-## 🎯 Objectives
-
-1. Understand facial emotion recognition and its applications.  
-2. Preprocess facial images using Haar Cascade and normalization.  
-3. Develop CNN and EfficientNet models for emotion recognition.  
-4. Evaluate models using accuracy metrics and confusion matrices.  
-5. Deploy a Streamlit app for real-time inference.  
-
----
-
-## 🏗️ System Overview
-
-The complete pipeline includes:
-
-- Data preprocessing (face detection, cropping, resizing, normalization)  
-- CNN + EfficientNet model training  
-- Model evaluation  
-- Real-time deployment using Streamlit  
-
----
-
-## 📂 Dataset Description
-
-Dataset emotions include:
-
-- Angry, Disgust, Fear, Happy, Sad, Surprise, Neutral  
-
-Project dataset folders:
-
-- `original_images/`  
-- `preprocessed_images/`  
-- `no_face_images.csv` (images with no detected face)  
+- **original_images/** — Raw dataset  
+- **preprocessed_images/** — Cropped + cleaned images  
+- **no_face_images.csv** — Images where face detection failed  
 
 ---
 
@@ -77,8 +75,8 @@ Project dataset folders:
 ### **1. Data Preprocessing**
 - Haar Cascade face detection  
 - Grayscale conversion  
-- Resize to 48×48 pixels  
-- Normalize pixel range [0, 1]  
+- Resize to 48×48  
+- Normalize pixel values  
 
 ### **2. Models Trained**
 - `cnn_custom_first_model.keras`  
@@ -87,29 +85,27 @@ Project dataset folders:
 - `best_emotion_model.keras`  
 - `Transfer_learning_efficientnet_model.keras`  
 
-### **3. CNN Architecture**
-- Convolution + ReLU  
+### **3. CNN Architecture Overview**
+- Convolution layers with ReLU  
 - MaxPooling  
 - Dropout  
-- Dense Layers  
-- Softmax (7 classes)  
+- Fully connected dense layers  
+- Softmax classifier (7 classes)  
 
-EfficientNet performed best.
+**EfficientNet** achieved the best accuracy.
 
 ---
 
 ## 🖥️ Streamlit Application
 
-The Streamlit app (`app.py`) includes:
+### **Image Mode**
+Upload an image → Detect face → Predict emotion → Show annotated output.
 
-### **Image Mode**  
-Upload an image → Detect face → Predict emotion → Show annotated output  
+### **Video Mode**
+Upload video → Frame-by-frame prediction → Export processed output.
 
-### **Video Mode**  
-Upload a video → Frame-by-frame detection → Download annotated output video  
-
-### **Webcam Mode**  
-Live emotion detection using `streamlit-webrtc`  
+### **Webcam Mode**
+Real-time detection using **streamlit-webrtc**.
 
 ---
 
@@ -137,58 +133,90 @@ Face-Emotion-Recognition-using-Deep-Learning/
 ├── requirements.txt
 └── README.md
 
+---
+
 ## 📊 Results and Discussion
 
-- CNN models performed well for basic emotion classification.  
-- EfficientNet transfer learning provided the highest accuracy.  
-- Confusion matrix and accuracy plots confirm robust and stable learning.  
+```text
 
-Complete evaluation is available in the following files:
+CNN models performed effectively for facial emotion classification.
 
-- **result.pdf**  
-- **Face Emotion Recognition Using Deep Learning.pdf**  
+EfficientNet transfer learning achieved the highest accuracy.
+
+Accuracy/loss graphs and confusion matrices confirm stable model learning.
+
+Full evaluation provided in:
+
+result.pdf
+
+Face Emotion Recognition Using Deep Learning.pdf
 
 ---
 
 ## 📥 Installation and Usage
 
-### **1. Clone the Repository**
-```bash
+```text
+
+1. Clone the Repository
+bash
+Copy code
 git clone https://github.com/anas-py/Face-Emotion-Recognition-using-Deep-Learning
 cd Face-Emotion-Recognition-using-Deep-Learning
-### **2. Install Dependencies
-```bash
+2. Install Dependencies
+bash
+Copy code
 pip install -r requirements.txt
-### **3. Run the Streamlit App
-```bash
+3. Run the Streamlit App
+bash
+Copy code
 streamlit run app.py
+
+---
+
 ## ✔️ Conclusion
 
-This project demonstrates the successful implementation of deep learning models for facial emotion recognition and their real-time deployment using Streamlit.  
-It has potential applications in:
+```text
 
-- Human–computer interaction  
-- Educational technologies  
-- Behavior and sentiment analysis  
-- Intelligent surveillance systems  
+This project demonstrates the successful implementation of deep learning models for facial emotion recognition and real-time deployment with Streamlit.
+
+The system has applications in:
+
+Human–computer interaction
+
+Educational technologies
+
+Behavior and sentiment analysis
+
+Intelligent surveillance systems
 
 ---
 
 ## 🚀 Future Scope
 
-- Implementation of **Vision Transformers (ViT)**  
-- Development of **multimodal systems** (face + voice)  
-- Deployment on **cloud platforms** (AWS, GCP, Streamlit Cloud)  
-- Mobile optimization using **TensorFlow Lite**  
-- Improved accuracy under varying lighting and pose conditions  
+```text
+
+Implement Vision Transformers (ViT)
+
+Build multimodal systems (face + voice)
+
+Deploy on cloud (AWS, GCP, Streamlit Cloud)
+
+Mobile optimization using TensorFlow Lite
+
+Improve accuracy under different lighting and pose variations
 
 ---
 
 ## 📚 References
 
-- Goodfellow, Bengio & Courville — *Deep Learning*, MIT Press  
-- TensorFlow Documentation — https://tensorflow.org  
-- OpenCV Documentation — https://opencv.org  
-- Streamlit Documentation — https://docs.streamlit.io  
-- Tan & Le — *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks*, ICML 2019
+```text
 
+Goodfellow, Bengio & Courville — Deep Learning, MIT Press
+
+TensorFlow — https://tensorflow.org
+
+OpenCV — https://opencv.org
+
+Streamlit — https://docs.streamlit.io
+
+Tan & Le — EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks, ICML 2019
